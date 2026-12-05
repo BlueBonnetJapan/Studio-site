@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><!-- 公開準備ができたらこの行を削除(検索に出るようになります) -->
 <title>Studio Blue Bonnet Japan | 音楽スタジオ</title>
-<meta name="description" content="Studio Blue Bonnet Japan は、アンプ・キーボードアンプなどをそろえた小さな音楽スタジオです。スマートフォンからかんたんに予約できます。">
+<meta name="description" content="Studio Blue Bonnet Japan は、ドラム・ピアノ・マリンバ・アンプをそろえた小さな音楽スタジオです。機材はすべて料金に含まれます。スマートフォンからかんたんに予約できます。">
 <meta property="og:title" content="Studio Blue Bonnet Japan">
-<meta property="og:description" content="落ち着いた空間で、じっくり音を鳴らせる音楽スタジオ。">
-<meta property="og:image" content="images/peavey-envoy110.jpg">
+<meta property="og:description" content="落ち着いた空間で、じっくり音を鳴らせる音楽スタジオ。機材はすべて料金に含まれます。">
+<meta property="og:image" content="images/hero-room.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
@@ -48,9 +48,10 @@
   @media(min-width:760px){nav{display:flex}}
 
   /* hero */
-  .hero{position:relative;color:#fff;background:#1c2a3b}
-  .hero img{width:100%;height:min(78vh,620px);object-fit:cover;object-position:center 35%;opacity:.42}
-  .hero .copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  .hero{position:relative;color:#fff;background:#1c2a3b;overflow:hidden}
+  .hero img{width:100%;height:min(72vh,560px);min-height:420px;object-fit:cover;object-position:center}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,30,46,.82) 0%,rgba(18,30,46,.55) 50%,rgba(18,30,46,.2) 100%)}
+  .hero .copy{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
   .hero small{letter-spacing:.3em;font-size:.78rem;opacity:.9}
   .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.9rem,6vw,3.4rem);line-height:1.3;margin:.4em 0 .3em;letter-spacing:.04em}
   .hero p{margin:0 0 1.6em;max-width:30em;font-size:clamp(.95rem,2.4vw,1.08rem)}
@@ -71,15 +72,20 @@
   .fact b{display:block;font-size:.78rem;color:var(--muted);font-weight:500}
   .fact span{font-family:var(--serif);font-size:1.25rem;color:var(--blue)}
   @media(min-width:760px){.facts{grid-template-columns:repeat(4,1fr)}}
+  .included{margin-top:18px;background:var(--blue-soft);border-radius:var(--radius);padding:14px 20px;font-size:.95rem}
+  .included b{color:var(--blue)}
 
   /* gear */
-  .gear{display:grid;grid-template-columns:1fr;gap:20px;margin-top:28px}
+  .group{margin-top:44px}
+  .group h3{font-family:var(--serif);font-size:1.15rem;color:var(--ink);margin:0 0 4px;padding-left:12px;border-left:4px solid var(--brick);letter-spacing:.04em}
+  .group .sub{margin:0 0 16px 16px;font-size:.88rem;color:var(--muted)}
+  .gear{display:grid;grid-template-columns:1fr;gap:20px}
   @media(min-width:640px){.gear{grid-template-columns:repeat(2,1fr)}}
   @media(min-width:960px){.gear{grid-template-columns:repeat(3,1fr)}}
   .item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
   .item img{width:100%;aspect-ratio:4/3;object-fit:cover}
   .item .txt{padding:14px 18px 18px}
-  .item h3{margin:0;font-size:1.02rem;font-family:var(--serif);color:var(--ink)}
+  .item h4{margin:0;font-size:1.02rem;font-family:var(--serif);color:var(--ink);line-height:1.5}
   .item .tag{display:inline-block;margin-top:4px;font-size:.74rem;color:var(--blue);background:var(--blue-soft);padding:2px 10px;border-radius:999px}
   .item p{margin:.6em 0 0;font-size:.9rem;color:var(--muted);line-height:1.7}
   .note{margin-top:22px;font-size:.9rem;color:var(--muted)}
@@ -139,7 +145,7 @@
 
   <!-- ヒーロー -->
   <div class="hero">
-    <img src="images/peavey-envoy110.jpg" alt="スタジオに置かれたギターアンプ">
+    <img src="images/hero-room.jpg" alt="レンガの壁に囲まれたスタジオの室内。ドラムセットとアンプが並んでいる">
     <div class="copy">
       <div class="wrap">
         <small>MUSIC STUDIO</small>
@@ -160,7 +166,7 @@
       <h2>スタジオについて</h2>
       <p class="lead">
         レンガの壁に囲まれた、1部屋だけのスタジオです。
-        ギター・ベース・キーボードのアンプをそろえているので、手ぶらに近い身軽さで音を出せます。
+        ドラム、ピアノ、マリンバ、ギター・ベース・キーボードのアンプをそろえているので、手ぶらに近い身軽さで音を出せます。
         <span class="todo">（ここにスタジオへの想いや広さ・特徴を一文ずつ追加できます）</span>
       </p>
       <div class="facts">
@@ -169,6 +175,7 @@
         <div class="fact"><b>予約単位</b><span>30分ごと</span></div>
         <div class="fact"><b>最低利用</b><span>1時間〜</span></div>
       </div>
+      <div class="included"><b>機材はすべて料金に含まれます。</b> ご利用の人数と時間だけで、追加の機材費はかかりません。</div>
     </div>
   </section>
 
@@ -177,62 +184,139 @@
     <div class="wrap">
       <div class="eyebrow">Equipment</div>
       <h2>機材</h2>
-      <p class="lead">スタジオに常設しているアンプです。楽器の持ち込みはもちろん自由です。</p>
+      <p class="lead">スタジオに常設している機材です。楽器の持ち込みももちろん自由です。</p>
 
-      <div class="gear">
-        <article class="item">
-          <img src="images/peavey-envoy110.jpg" alt="Peavey Envoy 110" loading="lazy">
-          <div class="txt">
-            <h3>Peavey Envoy 110</h3>
-            <span class="tag">ギターアンプ</span>
-            <p>クリーンとリードの2チャンネル構成。リバーブ付きで、素直な音からしっかり歪ませた音まで対応します。</p>
-          </div>
-        </article>
-
-        <article class="item">
-          <img src="images/marshall-code50.jpg" alt="Marshall CODE 50" loading="lazy">
-          <div class="txt">
-            <h3>Marshall CODE 50</h3>
-            <span class="tag">ギターアンプ</span>
-            <p>デジタルモデリング搭載のコンボアンプ。ひとつでさまざまなアンプやエフェクトの音を試せます。</p>
-          </div>
-        </article>
-
-        <article class="item">
-          <img src="images/roland-cube30.jpg" alt="Roland CUBE-30" loading="lazy">
-          <div class="txt">
-            <h3>Roland CUBE-30</h3>
-            <span class="tag">ギターアンプ</span>
-            <p>扱いやすいサイズのコンボアンプ。内蔵エフェクト付きで、はじめての方の練習にもおすすめです。</p>
-          </div>
-        </article>
-
-        <article class="item">
-          <img src="images/behringer-bx4500h.jpg" alt="Behringer ULTRABASS BX4500H とキャビネット" loading="lazy">
-          <div class="txt">
-            <h3>Behringer ULTRABASS BX4500H</h3>
-            <span class="tag">ベースアンプ</span>
-            <p>450Wのベースアンプヘッドと大型キャビネット。バンドの低音もしっかり支えます。</p>
-          </div>
-        </article>
-
-        <article class="item">
-          <img src="images/roland-kc350.jpg" alt="Roland KC-350" loading="lazy">
-          <div class="txt">
-            <h3>Roland KC-350</h3>
-            <span class="tag">キーボードアンプ</span>
-            <p>キーボード・シンセ向けのステレオアンプ。複数の楽器をつないで使えます。</p>
-          </div>
-        </article>
-
-        <article class="item">
-          <div class="txt" style="padding:26px 18px">
-            <h3>その他の機材</h3>
-            <p><span class="todo">ドラム、ピアノ、マイク、スタンドなど、ご用意している機材はここに追加します。</span></p>
-          </div>
-        </article>
+      <div class="group">
+        <h3>ピアノ・鍵盤打楽器</h3>
+        <p class="sub">いつでも弾ける、叩ける楽器たち</p>
+        <div class="gear">
+          <article class="item">
+            <img src="images/piano-kawai.jpg" alt="KAWAI BL-31 アップライトピアノ" loading="lazy">
+            <div class="txt">
+              <h4>KAWAI BL-31</h4>
+              <span class="tag">アップライトピアノ</span>
+              <p>スタジオに常設しているピアノです。ひとりの練習にも、アンサンブルにも。</p>
+            </div>
+          </article>
+          <article class="item">
+            <img src="images/marimba-korogi.jpg" alt="コオロギ RM40 マリンバと専用スタンド" loading="lazy">
+            <div class="txt">
+              <h4>コオロギ(KOROGI) RM40</h4>
+              <span class="tag">マリンバ</span>
+              <p>3と1/3オクターブ、40鍵盤の練習用マリンバ。専用スタンド付きです。</p>
+            </div>
+          </article>
+          <article class="item">
+            <img src="images/glockenspiel-yamaha.jpg" alt="YAMAHA YG-250D グロッケンシュピールとマレット" loading="lazy">
+            <div class="txt">
+              <h4>YAMAHA YG-250D</h4>
+              <span class="tag">グロッケンシュピール</span>
+              <p>マレット付きのグロッケンシュピール。ケースを開いて、そのまま使えます。</p>
+            </div>
+          </article>
+          <article class="item">
+            <img src="images/otamatone.jpg" alt="スタンドに掛かった黒いオタマトーン" loading="lazy">
+            <div class="txt">
+              <h4>オタマトーン</h4>
+              <span class="tag">ちょっと変わった楽器</span>
+              <p>遊び心のある一台。お気軽に鳴らしてみてください。</p>
+            </div>
+          </article>
+        </div>
       </div>
-      <!-- TODO: 部屋全体の写真、ドラムなど他機材の写真が撮れたら追加 -->
+
+      <div class="group">
+        <h3>ドラム</h3>
+        <p class="sub">ドラムセット一式をご用意しています</p>
+        <div class="gear">
+          <article class="item">
+            <img src="images/drums-front.jpg" alt="Pearl Masters Maple/Gum のドラムセット" loading="lazy">
+            <div class="txt">
+              <h4>Pearl Masters Maple/Gum</h4>
+              <span class="tag">ドラムセット</span>
+              <p>メイプルとガムの胴を組み合わせた、あたたかい音のドラムセット。ステージ(ドラム台)の上に組んであります。</p>
+            </div>
+          </article>
+          <article class="item">
+            <img src="images/drums-top.jpg" alt="叩く側から見たドラムセット。タムとシンバルが並ぶ" loading="lazy">
+            <div class="txt">
+              <h4>CANOPUS MO-1455</h4>
+              <span class="tag">スネアドラム</span>
+              <p>スネアは CANOPUS の MO-1455。シンバル、小物打楽器も一緒にセットしてあります。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>アンプ</h3>
+        <p class="sub">ギター・ベース・キーボードそれぞれに</p>
+        <div class="gear">
+          <article class="item">
+            <img src="images/amp-peavey-envoy110.jpg" alt="Peavey Envoy 110 ギターアンプ" loading="lazy">
+            <div class="txt">
+              <h4>Peavey Envoy 110</h4>
+              <span class="tag">ギターアンプ</span>
+              <p>クリーンとリードの2チャンネル構成。リバーブ付きで、素直な音からしっかり歪ませた音まで。</p>
+            </div>
+          </article>
+          <article class="item">
+            <img src="images/amp-marshall-code50.jpg" alt="Marshall CODE 50 ギターアンプ" loading="lazy">
+            <div class="txt">
+              <h4>Marshall CODE 50</h4>
+              <span class="tag">ギターアンプ</span>
+              <p>デジタルモデリング搭載のコンボアンプ。ひとつでさまざまなアンプやエフェクトの音を試せます。</p>
+            </div>
+          </article>
+          <article class="item">
+            <img src="images/amp-roland-cube30.jpg" alt="Roland CUBE-30 ギターアンプ" loading="lazy">
+            <div class="txt">
+              <h4>Roland CUBE-30</h4>
+              <span class="tag">ギターアンプ</span>
+              <p>COSM搭載。コーラスやディレイ、リバーブなどの内蔵エフェクト付きで、はじめての方にも扱いやすい一台です。</p>
+            </div>
+          </article>
+          <article class="item">
+            <img src="images/amp-bass-behringer-swr.jpg" alt="Behringer ULTRABASS BX4500H ベースアンプヘッドと SWR キャビネット" loading="lazy">
+            <div class="txt">
+              <h4>Behringer BX4500H + SWR</h4>
+              <span class="tag">ベースアンプ</span>
+              <p>450WのBehringer ULTRABASS BX4500Hと、SWRのキャビネットの組み合わせ。バンドの低音をしっかり支えます。</p>
+            </div>
+          </article>
+          <article class="item">
+            <img src="images/amp-roland-kc350.jpg" alt="Roland KC-350 キーボードアンプ" loading="lazy">
+            <div class="txt">
+              <h4>Roland KC-350</h4>
+              <span class="tag">キーボードアンプ</span>
+              <p>4チャンネルのステレオミキシングキーボードアンプ。キーボードやシンセを複数つないで使えます。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>録音・音響</h3>
+        <p class="sub">演奏を録音して、聴き返せます</p>
+        <div class="gear">
+          <article class="item">
+            <img src="images/zoom-l20.jpg" alt="Zoom LiveTrak L-20 デジタルミキサー" loading="lazy">
+            <div class="txt">
+              <h4>Zoom LiveTrak L-20</h4>
+              <span class="tag">ミキサー・レコーダー</span>
+              <p>SDカードを持ってきていただければ、セルフでレコーディングしていただけます。</p>
+            </div>
+          </article>
+          <article class="item">
+            <img src="images/monitor-yamaha-cbr10.jpg" alt="Yamaha CBR10 モニタースピーカー" loading="lazy">
+            <div class="txt">
+              <h4>Yamaha CBR10</h4>
+              <span class="tag">モニタースピーカー</span>
+              <p>壁に取り付けたモニタースピーカー。部屋全体で音を確認できます。</p>
+            </div>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -241,7 +325,7 @@
     <div class="wrap">
       <div class="eyebrow">Price</div>
       <h2>料金</h2>
-      <p class="lead">料金は、ご利用の人数と時間で決まります。</p>
+      <p class="lead">料金は、ご利用の人数と時間で決まります。機材はすべて料金に含まれます。</p>
 
       <div class="price-grid">
         <div class="price">

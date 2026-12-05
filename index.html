@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><!-- 公開準備ができたらこの行を削除(検索に出るようになります) -->
-<title>Studio Blue Bonnet Japan | 音楽スタジオ</title>
-<meta name="description" content="Studio Blue Bonnet Japan は、ドラム・ピアノ・マリンバ・アンプをそろえた小さな音楽スタジオです。機材はすべて料金に含まれます。スマートフォンからかんたんに予約できます。">
+<title>Studio Blue Bonnet Japan | 音楽スタジオ(せんげん台)</title>
+<meta name="description" content="Studio Blue Bonnet Japan は、せんげん台駅徒歩2分の音楽スタジオです。ドラム・ピアノ・マリンバ・アンプをそろえ、機材はすべて料金に含まれます。1人500円/1時間、中高生は300円。スマートフォンからかんたんに予約できます。">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Studio Blue Bonnet Japan">
 <meta property="og:description" content="落ち着いた空間で、じっくり音を鳴らせる音楽スタジオ。機材はすべて料金に含まれます。">
-<meta property="og:image" content="images/hero-room.jpg">
+<meta property="og:image" content="images/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
@@ -35,22 +37,27 @@
 
   /* header */
   header{position:sticky;top:0;z-index:20;background:rgba(247,244,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:center;justify-content:space-between;height:60px}
-  .logo{font-family:var(--serif);font-weight:700;font-size:1.05rem;letter-spacing:.04em;color:var(--blue);text-decoration:none}
-  nav{display:none;gap:22px;font-size:.92rem}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:1.02rem;letter-spacing:.04em;color:var(--blue);text-decoration:none;min-width:0}
+  .logo img{width:42px;height:42px;flex:none}
+  .logo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  nav{display:none;gap:20px;font-size:.92rem}
   nav a{text-decoration:none;color:var(--ink)}
   nav a:hover{color:var(--blue);text-decoration:underline}
   .btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:12px 26px;border-radius:999px;letter-spacing:.04em;transition:background .2s,transform .2s}
   .btn:hover{background:#1f3550;transform:translateY(-1px)}
-  .btn.small{padding:8px 18px;font-size:.9rem}
+  .btn.small{padding:8px 18px;font-size:.9rem;flex:none}
   .btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
   .btn.ghost:hover{background:var(--blue-soft)}
-  @media(min-width:760px){nav{display:flex}}
+  .btn.line{background:#06c755}
+  .btn.line:hover{background:#05a847}
+  @media(max-width:480px){.logo{font-size:.8rem;gap:7px}.logo img{width:36px;height:36px}.btn.small{padding:8px 14px;font-size:.85rem}}
+  @media(min-width:860px){nav{display:flex}}
 
   /* hero */
   .hero{position:relative;color:#fff;background:#1c2a3b;overflow:hidden}
-  .hero img{width:100%;height:min(72vh,560px);min-height:420px;object-fit:cover;object-position:center}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,30,46,.82) 0%,rgba(18,30,46,.55) 50%,rgba(18,30,46,.2) 100%)}
+  .hero img{width:100%;height:min(70vh,540px);min-height:420px;object-fit:cover;object-position:center}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,30,46,.86) 0%,rgba(18,30,46,.6) 50%,rgba(18,30,46,.3) 100%)}
   .hero .copy{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
   .hero small{letter-spacing:.3em;font-size:.78rem;opacity:.9}
   .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.9rem,6vw,3.4rem);line-height:1.3;margin:.4em 0 .3em;letter-spacing:.04em}
@@ -66,17 +73,29 @@
   h2{font-family:var(--serif);font-size:clamp(1.5rem,4vw,2rem);margin:.2em 0 .8em;color:var(--blue);letter-spacing:.04em}
   .lead{max-width:40em;color:var(--muted)}
 
-  /* facts */
-  .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:28px}
+  /* about */
+  .about{display:grid;gap:24px;align-items:center}
+  .about .emblem{width:min(240px,62%);margin:0 auto}
+  @media(min-width:760px){.about{grid-template-columns:240px 1fr;gap:44px}.about .emblem{width:240px}}
+  .about h2{margin-top:.1em}
+  .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:32px}
   .fact{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
   .fact b{display:block;font-size:.78rem;color:var(--muted);font-weight:500}
   .fact span{font-family:var(--serif);font-size:1.25rem;color:var(--blue)}
-  @media(min-width:760px){.facts{grid-template-columns:repeat(4,1fr)}}
+  @media(min-width:760px){.facts{grid-template-columns:repeat(3,1fr)}}
   .included{margin-top:18px;background:var(--blue-soft);border-radius:var(--radius);padding:14px 20px;font-size:.95rem}
   .included b{color:var(--blue)}
+  figure.room{margin:28px 0 0}
+  figure.room img{width:100%;border-radius:var(--radius);border:1px solid var(--line)}
+  figure.room figcaption{margin-top:8px;font-size:.88rem;color:var(--muted);text-align:center}
 
   /* gear */
-  .group{margin-top:44px}
+  .head-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px;margin-bottom:.8em}
+  .head-row h2{margin:.2em 0}
+  .jump{display:flex;flex-wrap:wrap;gap:8px}
+  .jump a{display:inline-block;text-decoration:none;font-size:.88rem;font-weight:500;color:var(--blue);background:var(--blue-soft);padding:5px 15px;border-radius:999px;transition:background .2s,color .2s}
+  .jump a:hover{background:var(--blue);color:#fff}
+  .group{margin-top:44px;scroll-margin-top:80px}
   .group h3{font-family:var(--serif);font-size:1.15rem;color:var(--ink);margin:0 0 4px;padding-left:12px;border-left:4px solid var(--brick);letter-spacing:.04em}
   .group .sub{margin:0 0 16px 16px;font-size:.88rem;color:var(--muted)}
   .gear{display:grid;grid-template-columns:1fr;gap:20px}
@@ -88,16 +107,19 @@
   .item h4{margin:0;font-size:1.02rem;font-family:var(--serif);color:var(--ink);line-height:1.5}
   .item .tag{display:inline-block;margin-top:4px;font-size:.74rem;color:var(--blue);background:var(--blue-soft);padding:2px 10px;border-radius:999px}
   .item p{margin:.6em 0 0;font-size:.9rem;color:var(--muted);line-height:1.7}
-  .note{margin-top:22px;font-size:.9rem;color:var(--muted)}
 
   /* price */
   .price-grid{display:grid;gap:18px;margin-top:28px}
   @media(min-width:760px){.price-grid{grid-template-columns:1fr 1fr}}
   .price{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
   .price h3{margin:0 0 .3em;font-family:var(--serif);color:var(--blue)}
-  .price .yen{font-family:var(--serif);font-size:2.1rem;color:var(--ink)}
+  .price .yen{font-family:var(--serif);font-size:2.1rem;color:var(--ink);line-height:1.4}
   .price .yen small{font-size:.9rem;color:var(--muted);margin-left:.3em}
-  .price ul{margin:.8em 0 0;padding-left:1.2em;color:var(--muted);font-size:.92rem}
+  .price .band{margin-top:10px;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+  .price .band .label{font-size:.85rem;color:var(--blue);font-weight:700}
+  .price .band .yen2{font-family:var(--serif);font-size:1.5rem;color:var(--ink)}
+  .price .band .yen2 small{font-size:.85rem;color:var(--muted);margin-left:.3em}
+  .price ul{margin:.9em 0 0;padding-left:1.2em;color:var(--muted);font-size:.92rem}
   .campaign{margin-top:18px;background:var(--blue-soft);border-radius:var(--radius);padding:16px 20px;font-size:.95rem}
   .campaign b{color:var(--blue)}
 
@@ -107,9 +129,21 @@
   .steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px 18px 62px;position:relative;font-size:.95rem}
   .steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:700}
   .steps b{display:block}
-  dl.info{display:grid;grid-template-columns:7em 1fr;gap:12px 16px;margin:24px 0 0;max-width:640px}
+  dl.info{display:grid;grid-template-columns:7.5em 1fr;gap:12px 16px;margin:24px 0 0;max-width:640px}
   dl.info dt{color:var(--muted);font-size:.9rem}
   dl.info dd{margin:0}
+
+  /* contact */
+  .contact{display:grid;gap:18px;margin-top:36px}
+  @media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+  .ccard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;gap:20px;align-items:center}
+  .ccard.mail{flex-direction:column;align-items:flex-start;justify-content:center}
+  .ccard img.qr{width:132px;height:132px;flex:none;border:1px solid var(--line);border-radius:10px}
+  .ccard h3{margin:0 0 2px;font-family:var(--serif);color:var(--blue);font-size:1.1rem}
+  .ccard .id{font-size:1.15rem;font-weight:700;letter-spacing:.02em;margin:0 0 10px;word-break:break-all}
+  .ccard p{margin:0 0 12px;font-size:.88rem;color:var(--muted);line-height:1.6}
+  .ccard .addr{font-size:1.02rem;font-weight:700;word-break:break-all;margin-bottom:12px}
+  @media(max-width:420px){.ccard{flex-direction:column;align-items:flex-start}}
 
   /* cta */
   .cta{text-align:center;background:var(--blue);color:#fff}
@@ -118,24 +152,26 @@
   .cta .btn{background:#fff;color:var(--blue)}
   .cta .btn:hover{background:var(--blue-soft)}
 
-  footer{padding:28px 0 90px;text-align:center;font-size:.82rem;color:var(--muted)}
+  footer{padding:36px 0 96px;text-align:center;font-size:.82rem;color:var(--muted)}
+  footer img{width:84px;height:84px;margin:0 auto 10px}
+  footer a{color:var(--muted)}
 
   /* mobile floating button */
   .float{position:fixed;left:16px;right:16px;bottom:14px;z-index:30;text-align:center;box-shadow:0 8px 24px rgba(20,35,55,.28)}
-  @media(min-width:760px){.float{display:none}footer{padding-bottom:28px}}
-  .todo{background:#fff4c9;padding:0 .3em;border-radius:4px}
+  @media(min-width:860px){.float{display:none}footer{padding-bottom:36px}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#top">Studio Blue Bonnet Japan</a>
+    <a class="logo" href="#top"><img src="images/logo-small.png" alt="" width="42" height="42"><span>Studio Blue Bonnet Japan</span></a>
     <nav>
       <a href="#gear">機材</a>
       <a href="#price">料金</a>
       <a href="#flow">ご利用方法</a>
       <a href="#access">アクセス</a>
+      <a href="#contact">お問い合わせ</a>
     </nav>
     <a class="btn small" href="https://studio-booking-1bxo.netlify.app/">予約する</a>
   </div>
@@ -145,7 +181,7 @@
 
   <!-- ヒーロー -->
   <div class="hero">
-    <img src="images/hero-room.jpg" alt="レンガの壁に囲まれたスタジオの室内。ドラムセットとアンプが並んでいる">
+    <img src="images/hero-peavey.jpg" alt="スタジオのギターアンプ(Peavey Envoy 110)のアップ">
     <div class="copy">
       <div class="wrap">
         <small>MUSIC STUDIO</small>
@@ -162,20 +198,32 @@
   <!-- スタジオについて -->
   <section id="about">
     <div class="wrap">
-      <div class="eyebrow">About</div>
-      <h2>スタジオについて</h2>
-      <p class="lead">
-        レンガの壁に囲まれた、1部屋だけのスタジオです。
-        ドラム、ピアノ、マリンバ、ギター・ベース・キーボードのアンプをそろえているので、手ぶらに近い身軽さで音を出せます。
-        <span class="todo">（ここにスタジオへの想いや広さ・特徴を一文ずつ追加できます）</span>
-      </p>
+      <div class="about">
+        <img class="emblem" src="images/logo.png" alt="Blue Bonnet Music Studio Japan のロゴ。交差した2本のギターとテキサスの地図" width="240" height="240">
+        <div>
+          <div class="eyebrow">About</div>
+          <h2>スタジオについて</h2>
+          <p class="lead">
+            レンガの壁に囲まれた、広さ12畳ほどの1部屋だけのスタジオです。
+            ドラム、ピアノ、マリンバ、ギター・ベース・キーボードのアンプをそろえているので、手ぶらに近い身軽さで音を出せます。
+          </p>
+        </div>
+      </div>
+
       <div class="facts">
         <div class="fact"><b>営業時間</b><span>9:00 – 21:00</span></div>
+        <div class="fact"><b>広さ</b><span>約12畳</span></div>
         <div class="fact"><b>最大人数</b><span>8名まで</span></div>
         <div class="fact"><b>予約単位</b><span>30分ごと</span></div>
         <div class="fact"><b>最低利用</b><span>1時間〜</span></div>
+        <div class="fact"><b>お支払い</b><span>現金のみ</span></div>
       </div>
       <div class="included"><b>機材はすべて料金に含まれます。</b> ご利用の人数と時間だけで、追加の機材費はかかりません。</div>
+
+      <figure class="room">
+        <img src="images/hero-room.jpg" alt="スタジオ全景。レンガの壁に囲まれた約12畳の部屋にドラムセットとアンプが並んでいる" loading="lazy">
+        <figcaption>スタジオ全景(広さ 約12畳)</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -183,72 +231,18 @@
   <section id="gear" class="alt">
     <div class="wrap">
       <div class="eyebrow">Equipment</div>
-      <h2>機材</h2>
-      <p class="lead">スタジオに常設している機材です。楽器の持ち込みももちろん自由です。</p>
-
-      <div class="group">
-        <h3>ピアノ・鍵盤打楽器</h3>
-        <p class="sub">いつでも弾ける、叩ける楽器たち</p>
-        <div class="gear">
-          <article class="item">
-            <img src="images/piano-kawai.jpg" alt="KAWAI BL-31 アップライトピアノ" loading="lazy">
-            <div class="txt">
-              <h4>KAWAI BL-31</h4>
-              <span class="tag">アップライトピアノ</span>
-              <p>スタジオに常設しているピアノです。ひとりの練習にも、アンサンブルにも。</p>
-            </div>
-          </article>
-          <article class="item">
-            <img src="images/marimba-korogi.jpg" alt="コオロギ RM40 マリンバと専用スタンド" loading="lazy">
-            <div class="txt">
-              <h4>コオロギ(KOROGI) RM40</h4>
-              <span class="tag">マリンバ</span>
-              <p>3と1/3オクターブ、40鍵盤の練習用マリンバ。専用スタンド付きです。</p>
-            </div>
-          </article>
-          <article class="item">
-            <img src="images/glockenspiel-yamaha.jpg" alt="YAMAHA YG-250D グロッケンシュピールとマレット" loading="lazy">
-            <div class="txt">
-              <h4>YAMAHA YG-250D</h4>
-              <span class="tag">グロッケンシュピール</span>
-              <p>マレット付きのグロッケンシュピール。ケースを開いて、そのまま使えます。</p>
-            </div>
-          </article>
-          <article class="item">
-            <img src="images/otamatone.jpg" alt="スタンドに掛かった黒いオタマトーン" loading="lazy">
-            <div class="txt">
-              <h4>オタマトーン</h4>
-              <span class="tag">ちょっと変わった楽器</span>
-              <p>遊び心のある一台。お気軽に鳴らしてみてください。</p>
-            </div>
-          </article>
-        </div>
+      <div class="head-row">
+        <h2>機材</h2>
+        <nav class="jump" aria-label="機材のカテゴリ">
+          <a href="#amps">アンプ</a>
+          <a href="#drums">ドラム</a>
+          <a href="#keys">ピアノ・鍵盤打楽器</a>
+          <a href="#audio">音響設備</a>
+        </nav>
       </div>
+      <p class="lead">スタジオに常設している機材です。すべて料金に含まれます。楽器の持ち込みももちろん自由です。</p>
 
-      <div class="group">
-        <h3>ドラム</h3>
-        <p class="sub">ドラムセット一式をご用意しています</p>
-        <div class="gear">
-          <article class="item">
-            <img src="images/drums-front.jpg" alt="Pearl Masters Maple/Gum のドラムセット" loading="lazy">
-            <div class="txt">
-              <h4>Pearl Masters Maple/Gum</h4>
-              <span class="tag">ドラムセット</span>
-              <p>メイプルとガムの胴を組み合わせた、あたたかい音のドラムセット。ステージ(ドラム台)の上に組んであります。</p>
-            </div>
-          </article>
-          <article class="item">
-            <img src="images/drums-top.jpg" alt="叩く側から見たドラムセット。タムとシンバルが並ぶ" loading="lazy">
-            <div class="txt">
-              <h4>CANOPUS MO-1455</h4>
-              <span class="tag">スネアドラム</span>
-              <p>スネアは CANOPUS の MO-1455。シンバル、小物打楽器も一緒にセットしてあります。</p>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="group">
+      <div class="group" id="amps">
         <h3>アンプ</h3>
         <p class="sub">ギター・ベース・キーボードそれぞれに</p>
         <div class="gear">
@@ -295,9 +289,71 @@
         </div>
       </div>
 
-      <div class="group">
-        <h3>録音・音響</h3>
-        <p class="sub">演奏を録音して、聴き返せます</p>
+      <div class="group" id="drums">
+        <h3>ドラム</h3>
+        <p class="sub">ドラムセット一式をご用意しています</p>
+        <div class="gear">
+          <article class="item">
+            <img src="images/drums-front.jpg" alt="Pearl Masters Maple/Gum のドラムセット" loading="lazy">
+            <div class="txt">
+              <h4>Pearl Masters Maple/Gum</h4>
+              <span class="tag">ドラムセット</span>
+              <p>メイプルとガムの胴を組み合わせた、あたたかい音のドラムセット。ステージ(ドラム台)の上に組んであります。</p>
+            </div>
+          </article>
+          <article class="item">
+            <img src="images/drums-top.jpg" alt="叩く側から見たドラムセット。タムとシンバルが並ぶ" loading="lazy">
+            <div class="txt">
+              <h4>CANOPUS MO-1455</h4>
+              <span class="tag">スネアドラム</span>
+              <p>スネアは CANOPUS の MO-1455。シンバル、小物打楽器も一緒にセットしてあります。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="group" id="keys">
+        <h3>ピアノ・鍵盤打楽器</h3>
+        <p class="sub">いつでも弾ける、叩ける楽器たち</p>
+        <div class="gear">
+          <article class="item">
+            <img src="images/piano-kawai.jpg" alt="KAWAI BL-31 アップライトピアノ" loading="lazy">
+            <div class="txt">
+              <h4>KAWAI BL-31</h4>
+              <span class="tag">アップライトピアノ</span>
+              <p>スタジオに常設しているピアノです。ひとりの練習にも、アンサンブルにも。</p>
+            </div>
+          </article>
+          <article class="item">
+            <img src="images/marimba-korogi.jpg" alt="コオロギ RM40 マリンバと専用スタンド" loading="lazy">
+            <div class="txt">
+              <h4>コオロギ(KOROGI) RM40</h4>
+              <span class="tag">マリンバ</span>
+              <p>3と1/3オクターブ、40鍵盤の練習用マリンバ。専用スタンド付きです。</p>
+            </div>
+          </article>
+          <article class="item">
+            <img src="images/glockenspiel-yamaha.jpg" alt="YAMAHA YG-250D グロッケンシュピールとマレット" loading="lazy">
+            <div class="txt">
+              <h4>YAMAHA YG-250D</h4>
+              <span class="tag">グロッケンシュピール</span>
+              <p>マレット付きのグロッケンシュピール。ケースを開いて、そのまま使えます。</p>
+            </div>
+          </article>
+          <article class="item">
+            <img src="images/otamatone.jpg" alt="スタンドに掛かった黒いオタマトーン" loading="lazy">
+            <div class="txt">
+              <h4>オタマトーン</h4>
+              <span class="tag">ちょっと変わった楽器</span>
+              <p>遊び心のある一台。お気軽に鳴らしてみてください。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="group" id="audio">
+        <h3>音響設備</h3>
+        <p class="sub">録音、ミキシング、モニターまで</p>
         <div class="gear">
           <article class="item">
             <img src="images/zoom-l20.jpg" alt="Zoom LiveTrak L-20 デジタルミキサー" loading="lazy">
@@ -305,6 +361,14 @@
               <h4>Zoom LiveTrak L-20</h4>
               <span class="tag">ミキサー・レコーダー</span>
               <p>SDカードを持ってきていただければ、セルフでレコーディングしていただけます。</p>
+            </div>
+          </article>
+          <article class="item">
+            <img src="images/mixer-yamaha-emx2.jpg" alt="Yamaha EMX2 パワードミキサー" loading="lazy">
+            <div class="txt">
+              <h4>Yamaha EMX2</h4>
+              <span class="tag">パワードミキサー</span>
+              <p>ミキサーとアンプが一体になった10チャンネル入力のパワードミキサー。リバーブとフィードバックサプレッサー付きです。</p>
             </div>
           </article>
           <article class="item">
@@ -325,32 +389,30 @@
     <div class="wrap">
       <div class="eyebrow">Price</div>
       <h2>料金</h2>
-      <p class="lead">料金は、ご利用の人数と時間で決まります。機材はすべて料金に含まれます。</p>
+      <p class="lead">料金は、ご利用の人数と時間で決まります。5人以上でご利用のバンドには、まとめてお得な料金があります。機材はすべて料金に含まれます。</p>
 
       <div class="price-grid">
         <div class="price">
           <h3>一般</h3>
           <div class="yen">500円<small>/ 1人・1時間</small></div>
+          <div class="band"><span class="label">5人以上(バンド)</span><span class="yen2">2,500円<small>/ 1時間</small></span></div>
           <ul>
             <li>30分単位でご予約いただけます(最低1時間から)</li>
-            <li>決済は不要です。ご利用時の精算方法は<span class="todo">〇〇</span></li>
+            <li>お支払いは現金のみです</li>
           </ul>
         </div>
         <div class="price">
           <h3>中学生・高校生</h3>
-          <div class="yen">250円<small>/ 1人・1時間</small></div>
+          <div class="yen">300円<small>/ 1人・1時間</small></div>
+          <div class="band"><span class="label">5人以上(バンド)</span><span class="yen2">1,500円<small>/ 1時間</small></span></div>
           <ul>
+            <li>ご利用時に学生証をご提示ください</li>
             <li>地域の中高生を応援する料金です</li>
-            <li><span class="todo">学生証の提示などの条件は要検討</span></li>
           </ul>
         </div>
       </div>
-      <!-- TODO: 中高生料金は検討中。決まったら金額と条件を更新 -->
 
-      <div class="campaign">
-        <b>キャンペーン実施中!</b> 現在、期間限定でご利用料金を特別価格にしています。
-        <span class="todo">(期間・内容を追記)</span>
-      </div>
+      <div class="campaign"><b>現在キャンペーン中です。</b></div>
     </div>
   </section>
 
@@ -361,26 +423,44 @@
       <h2>ご利用方法</h2>
       <ol class="steps">
         <li><b>空き時間を見て申込</b>スマートフォンから、空いている日時を選んで申込みます。</li>
-        <li><b>確認のご連絡</b>スタジオが内容を確認し、承認のご連絡をお送りします。</li>
+        <li><b>確認のご連絡</b>スタジオが内容を確認し、承認のご連絡をお送りします。場所の詳細も、このご連絡でお知らせします。</li>
         <li><b>ご来店</b>当日はご予約の時間にお越しください。変更・キャンセルは予約確認ページから。</li>
       </ol>
       <p style="margin-top:28px"><a class="btn" href="https://studio-booking-1bxo.netlify.app/">予約ページへ</a></p>
     </div>
   </section>
 
-  <!-- アクセス -->
+  <!-- アクセス・お問い合わせ -->
   <section id="access">
     <div class="wrap">
       <div class="eyebrow">Access</div>
       <h2>アクセス・ご案内</h2>
       <dl class="info">
         <dt>スタジオ名</dt><dd>Studio Blue Bonnet Japan</dd>
-        <dt>住所</dt><dd><span class="todo">〒000-0000 〇〇県〇〇市〇〇</span></dd>
-        <dt>最寄り駅</dt><dd><span class="todo">〇〇駅から徒歩〇分</span></dd>
+        <dt>最寄り駅</dt><dd>東武スカイツリーライン せんげん台駅 徒歩2分</dd>
+        <dt>場所の詳細</dt><dd>ご予約時にご連絡します</dd>
         <dt>営業時間</dt><dd>9:00 – 21:00</dd>
-        <dt>お問い合わせ</dt><dd><span class="todo">LINE公式アカウント / メールアドレス</span></dd>
       </dl>
-      <!-- TODO: 地図(Googleマップ埋め込み)、駐車場・駐輪場、利用ルール(飲食・片付け等) -->
+
+      <div id="contact" style="scroll-margin-top:80px">
+        <div class="contact">
+          <div class="ccard">
+            <img class="qr" src="images/line-qr.png" alt="LINE公式アカウントの友だち追加用QRコード" width="132" height="132">
+            <div>
+              <h3>LINE公式アカウント</h3>
+              <div class="id">@216qaklf</div>
+              <p>QRコードを読み取るか、下のボタンから友だち追加できます。</p>
+              <a class="btn line small" href="https://line.me/R/ti/p/%40216qaklf">LINEで友だち追加</a>
+            </div>
+          </div>
+          <div class="ccard mail">
+            <h3>メール</h3>
+            <div class="addr">bluebonnetjapan2026@gmail.com</div>
+            <p>ご質問・ご相談はこちらからもお気軽にどうぞ。</p>
+            <a class="btn small" href="mailto:bluebonnetjapan2026@gmail.com">メールを送る</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -396,7 +476,10 @@
 </main>
 
 <footer>
-  <div class="wrap">© Studio Blue Bonnet Japan</div>
+  <div class="wrap">
+    <img src="images/logo-small.png" alt="" width="84" height="84">
+    <div>© Studio Blue Bonnet Japan</div>
+  </div>
 </footer>
 
 <a class="btn float" href="https://studio-booking-1bxo.netlify.app/">予約する</a>

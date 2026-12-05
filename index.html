@@ -30,13 +30,14 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
+  .item img,figure.room img{content-visibility:auto}
   body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.85;-webkit-text-size-adjust:100%}
-  img{max-width:100%;display:block}
+  img{max-width:100%;height:auto;display:block}
   a{color:var(--blue)}
   .wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 20px}
 
   /* header */
-  header{position:sticky;top:0;z-index:20;background:rgba(247,244,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:20;background:#f7f4ef;border-bottom:1px solid var(--line)}
   .bar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
   .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:1.02rem;letter-spacing:.04em;color:var(--blue);text-decoration:none;min-width:0}
   .logo img{width:42px;height:42px;flex:none}
@@ -75,7 +76,7 @@
 
   /* about */
   .about{display:grid;gap:24px;align-items:center}
-  .about .emblem{width:min(240px,62%);margin:0 auto}
+  .about .emblem{width:min(240px,62%);height:auto;aspect-ratio:1/1;object-fit:contain;margin:0 auto}
   @media(min-width:760px){.about{grid-template-columns:240px 1fr;gap:44px}.about .emblem{width:240px}}
   .about h2{margin-top:.1em}
   .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:32px}
@@ -199,7 +200,7 @@
   <section id="about">
     <div class="wrap">
       <div class="about">
-        <img class="emblem" src="images/logo.png" alt="Blue Bonnet Music Studio Japan のロゴ。交差した2本のギターとテキサスの地図" width="240" height="240">
+        <img class="emblem" decoding="async" src="images/logo.png" alt="Blue Bonnet Music Studio Japan のロゴ。交差した2本のギターとテキサスの地図" width="240" height="240">
         <div>
           <div class="eyebrow">About</div>
           <h2>スタジオについて</h2>

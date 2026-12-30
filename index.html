@@ -109,6 +109,12 @@
   .item .tag{display:inline-block;margin-top:4px;font-size:.74rem;color:var(--blue);background:var(--blue-soft);padding:2px 10px;border-radius:999px}
   .item p{margin:.6em 0 0;font-size:.9rem;color:var(--muted);line-height:1.7}
 
+  .mics{margin-top:20px;background:var(--blue-soft);border-radius:var(--radius);padding:18px 22px}
+  .mics h4{margin:0 0 6px;font-family:var(--serif);font-size:1.02rem;color:var(--blue)}
+  .mics ul{list-style:none;margin:0;padding:0;font-size:.95rem}
+  .mics li{display:flex;gap:14px}
+  .mics li b{flex:none;width:6em;color:var(--muted);font-weight:500}
+
   /* price */
   .price-grid{display:grid;gap:18px;margin-top:28px}
   @media(min-width:760px){.price-grid{grid-template-columns:1fr 1fr}}
@@ -237,7 +243,8 @@
         <nav class="jump" aria-label="機材のカテゴリ">
           <a href="#amps">アンプ</a>
           <a href="#drums">ドラム</a>
-          <a href="#keys">ピアノ・鍵盤打楽器</a>
+          <a href="#percussion">パーカッション</a>
+          <a href="#keys">ピアノ・鍵盤</a>
           <a href="#audio">音響設備</a>
         </nav>
       </div>
@@ -313,8 +320,47 @@
         </div>
       </div>
 
+      <div class="group" id="percussion">
+        <h3>パーカッション</h3>
+        <p class="sub">ラテン系の打楽器から小物まで</p>
+        <div class="gear">
+          <article class="item">
+            <img src="images/perc-timbales.jpg" alt="スタンドに取り付けた2つ1組の小型ティンバレス" loading="lazy">
+            <div class="txt">
+              <h4>ミニティンバレス</h4>
+              <span class="tag">パーカッション</span>
+              <p>クロームの胴に透明なヘッドを張った2つ1組。抜けのよい明るい音が出ます。</p>
+            </div>
+          </article>
+          <article class="item">
+            <img src="images/perc-bongo-meinl.jpg" alt="スタンドに載せた赤い胴の MEINL ボンゴ" loading="lazy">
+            <div class="txt">
+              <h4>MEINL ボンゴ</h4>
+              <span class="tag">パーカッション</span>
+              <p>マラソンシリーズのボンゴ。スタンドに載せてあるので、立ったままでも叩けます。</p>
+            </div>
+          </article>
+          <article class="item">
+            <img src="images/perc-conga-meinl.jpg" alt="黄色い胴の MEINL ミニコンガ" loading="lazy">
+            <div class="txt">
+              <h4>MEINL ミニコンガ</h4>
+              <span class="tag">パーカッション</span>
+              <p>手軽に扱える小さなサイズのコンガです。</p>
+            </div>
+          </article>
+          <article class="item">
+            <img src="images/perc-small.jpg" alt="シェイカー、カウベル、アゴーシャ、スレイベル、タンバリン、カスタネット" loading="lazy">
+            <div class="txt">
+              <h4>小物打楽器</h4>
+              <span class="tag">パーカッション</span>
+              <p>シェイカー、カウベル、アゴーシャ、スレイベル(鈴)、タンバリン、カスタネット。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
       <div class="group" id="keys">
-        <h3>ピアノ・鍵盤打楽器</h3>
+        <h3>ピアノ・キーボード・鍵盤打楽器</h3>
         <p class="sub">いつでも弾ける、叩ける楽器たち</p>
         <div class="gear">
           <article class="item">
@@ -323,6 +369,14 @@
               <h4>KAWAI BL-31</h4>
               <span class="tag">アップライトピアノ</span>
               <p>スタジオに常設しているピアノです。ひとりの練習にも、アンサンブルにも。</p>
+            </div>
+          </article>
+          <article class="item">
+            <img src="images/keyboard-roland-gokeys5.jpg" alt="Roland GO:KEYS 5 キーボードとスタンド" loading="lazy">
+            <div class="txt">
+              <h4>Roland GO:KEYS 5</h4>
+              <span class="tag">キーボード</span>
+              <p>61鍵のキーボード。スピーカー内蔵で、いろいろな音色を楽しめます。</p>
             </div>
           </article>
           <article class="item">
@@ -354,7 +408,7 @@
 
       <div class="group" id="audio">
         <h3>音響設備</h3>
-        <p class="sub">録音、ミキシング、モニターまで</p>
+        <p class="sub">録音、ミキシング、モニター、マイクまで</p>
         <div class="gear">
           <article class="item">
             <img src="images/zoom-l20.jpg" alt="Zoom LiveTrak L-20 デジタルミキサー" loading="lazy">
@@ -380,6 +434,14 @@
               <p>壁に取り付けたモニタースピーカー。部屋全体で音を確認できます。</p>
             </div>
           </article>
+        </div>
+        <div class="mics">
+          <h4>マイク・マイクスタンド</h4>
+          <ul>
+            <li><b>ボーカル用</b>Shure SM58 × 3本</li>
+            <li><b>楽器用</b>CLASSIC PRO CM7I × 3本</li>
+            <li><b>スタンド</b>マイクスタンド各種</li>
+          </ul>
         </div>
       </div>
     </div>
